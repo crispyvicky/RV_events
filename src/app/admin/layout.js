@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }) {
   const session = await auth();
   // Login page renders without shell
   if (!session?.user) {
-    return <div className="min-h-screen bg-zinc-100">{children}</div>;
+    return <div className="min-h-screen bg-[#f7f4ee]">{children}</div>;
   }
   return <AdminShell user={session.user}>{children}</AdminShell>;
 }
