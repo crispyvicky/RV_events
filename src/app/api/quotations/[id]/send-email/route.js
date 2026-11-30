@@ -8,6 +8,11 @@ import {
   isMailConfigured,
 } from "@/lib/mail";
 import { SITE } from "@/lib/constants";
+import {
+  clientQuoteUrl,
+  ensureQuoteShareToken,
+  resolveCompanyEmail,
+} from "@/lib/quoteShare";
 
 export async function POST(request, { params }) {
   const { error } = await requireAdmin();
@@ -42,9 +47,14 @@ export async function POST(request, { params }) {
   const settings =
     (await db.collection("settings").findOne({ key: "company" })) || {};
 
-  // Prefer branded sender details
-  if (!settings.email) settings.email = process.env.SMTP_FROM || process.env.SMTP_USER || SITE.email;
+  settings.email = resolveCompanyEmail(
+    settings.email || process.env.SMTP_FROM || process.env.SMTP_USER || SITE.email
+  );
   if (!settings.companyName) settings.companyName = SITE.name;
+
+  const shareToken = await ensureQuoteShareToken(db, quote);
+  quote.shareToken = shareToken;
+  quote.shareUrl = clientQuoteUrl(shareToken);
 
   const to = (body.to || quote.client?.email || "").trim();
   if (!to) {
@@ -56,16 +66,45 @@ export async function POST(request, { params }) {
   const subject = body.subject || buildQuoteEmailSubject(quote, settings, mode);
   const html = buildQuoteEmailHtml(quote, settings, mode);
 
-  await transporter.sendMail({
-    from: `"${company}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
-    to,
-    replyTo: settings.email || process.env.SMTP_USER,
-    subject,
-    html,
-    text:
-      `${company} quotation ${quote.quoteNumber} for ${quote.client?.name || "client"}. ` +
-      `Grand total ${quote.grandTotal}. Open this email in HTML for the full premium breakdown.`,
-  });
+  const textBody = [
+    `${company} quotation ${quote.quoteNumber} for ${quote.client?.name || "client"}.`,
+    `Grand total: ${quote.grandTotal}.`,
+    "",
+    `View & download quotation: ${quote.shareUrl}`,
+    "",
+    `Questions? Reply to this email or write to ${settings.email}`,
+    `${settings.phone || SITE.phone}`,
+  ].join("\n");
+
+  try {
+    // Optional quick connectivity check (don't fail hard if verify is slow)
+    try {
+      await Promise.race([
+        transporter.verify(),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("SMTP verify timeout")), 4000)
+        ),
+      ]);
+    } catch (verifyErr) {
+      // Continue to sendMail; verify timeout is non-fatal
+      if (verifyErr?.message && !String(verifyErr.message).includes("timeout")) {
+        // Auth / config errors from verify should surface
+        throw verifyErr;
+      }
+    }
+
+    await transporter.sendMail({
+      from: `"${company}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+      to,
+      replyTo: settings.email || process.env.SMTP_USER,
+      subject,
+      html,
+      text: textBody,
+    });
+  } catch (err) {
+    const message = err?.message || "Failed to send email via SMTP";
+    return Response.json({ error: message }, { status: 500 });
+  }
 
   await db.collection("quotations").updateOne(
     { _id: new ObjectId(id) },
@@ -74,6 +113,7 @@ export async function POST(request, { params }) {
         status: quote.status === "draft" ? "sent" : quote.status,
         lastEmailedAt: new Date(),
         lastEmailMode: mode,
+        shareToken,
         updatedAt: new Date(),
       },
     }
@@ -83,6 +123,7 @@ export async function POST(request, { params }) {
     ok: true,
     to,
     mode,
+    shareUrl: quote.shareUrl,
     message:
       mode === "reminder"
         ? `Reminder emailed to ${to}`

@@ -2,6 +2,7 @@ import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/auth-helpers";
 import { getDb, hasMongoConfig } from "@/lib/mongodb";
 import { calcLineAmount, calcQuoteTotals, nextQuoteNumber } from "@/lib/quotes";
+import { createShareToken, ensureQuoteShareToken } from "@/lib/quoteShare";
 
 export async function GET(request) {
   const { error } = await requireAdmin();
@@ -15,6 +16,7 @@ export async function GET(request) {
   if (id) {
     const doc = await db.collection("quotations").findOne({ _id: new ObjectId(id) });
     if (!doc) return Response.json({ error: "Not found" }, { status: 404 });
+    await ensureQuoteShareToken(db, doc);
     const { _id, ...rest } = doc;
     return Response.json({ quotation: { id: _id.toString(), ...rest } });
   }
@@ -53,6 +55,7 @@ export async function POST(request) {
 
   const doc = {
     quoteNumber,
+    shareToken: createShareToken(),
     status: body.status || "draft",
     leadId: body.leadId || null,
     client: {

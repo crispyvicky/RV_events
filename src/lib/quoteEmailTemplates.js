@@ -1,5 +1,6 @@
 import { formatINR } from "./quotes";
 import { SITE } from "./constants";
+import { clientQuoteUrl, resolveCompanyEmail } from "./quoteShare";
 
 const THEMES = {
   Wedding: {
@@ -149,12 +150,16 @@ function escapeHtml(str) {
 export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "quotation" }) {
   const theme = themeFor(quote.event?.type);
   const company = settings.companyName || SITE.name;
-  const logoUrl =
-    settings.logoUrl ||
-    `${(siteUrl || SITE.url || "http://localhost:3000").replace(/\/$/, "")}/brand/rv-favicon-warm.jpg`;
+  const baseUrl = (siteUrl || SITE.url || "http://localhost:3000").replace(/\/$/, "");
+  const logoUrl = settings.logoUrl || `${baseUrl}/brand/rv-favicon-warm.jpg`;
+  const companyEmail = resolveCompanyEmail(settings.email);
   const clientName = quote.client?.name || "there";
   const isReminder = mode === "reminder";
   const isWelcome = mode === "welcome";
+  const shareUrl =
+    quote.shareUrl ||
+    clientQuoteUrl(quote.shareToken) ||
+    "";
 
   const headline = isWelcome
     ? `Welcome to ${company}`
@@ -167,6 +172,19 @@ export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "
     : isReminder
       ? `Hope you're well. This is a friendly reminder of quotation <strong>${escapeHtml(quote.quoteNumber)}</strong> prepared for your ${escapeHtml(quote.event?.type || "event")}. We're happy to refine any line item whenever you're ready.`
       : `Thank you for trusting ${escapeHtml(company)}. We've prepared a tailored quotation for your ${escapeHtml(quote.event?.type || "event")} in ${escapeHtml(quote.client?.city || "your city")}.`;
+
+  const ctaBlock = shareUrl
+    ? `<tr>
+            <td style="padding:8px 36px 28px;" align="center">
+              <a href="${escapeHtml(shareUrl)}" style="display:inline-block;background:${theme.accent};color:#ffffff;text-decoration:none;padding:14px 28px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;">
+                View &amp; download quotation
+              </a>
+              <p style="margin:14px 0 0;font-size:12px;color:${theme.muted};line-height:1.5;">
+                Or open: <a href="${escapeHtml(shareUrl)}" style="color:${theme.accent};">${escapeHtml(shareUrl)}</a>
+              </p>
+            </td>
+          </tr>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -301,13 +319,15 @@ export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "
               : ""
           }
 
+          ${ctaBlock}
+
           <!-- Closing -->
           <tr>
             <td style="padding:0 36px 36px;color:${theme.muted};font-size:14px;line-height:1.65;">
               <p style="margin:0 0 12px;">${escapeHtml(theme.footerBlessing)}</p>
               <p style="margin:0;">With care,<br/><strong style="color:${theme.ink};">${escapeHtml(company)}</strong><br/>
               Hyderabad &amp; Kakinada<br/>
-              <a href="mailto:${escapeHtml(settings.email || SITE.email)}" style="color:${theme.accent};text-decoration:none;">${escapeHtml(settings.email || SITE.email)}</a>
+              <a href="mailto:${escapeHtml(companyEmail)}" style="color:${theme.accent};text-decoration:none;">${escapeHtml(companyEmail)}</a>
               · ${escapeHtml(settings.phone || SITE.phone)}</p>
             </td>
           </tr>

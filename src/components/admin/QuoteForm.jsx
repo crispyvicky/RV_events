@@ -553,6 +553,7 @@ export default function QuoteForm({ initial, leadId }) {
             quote={{
               id: initial.id,
               quoteNumber: initial.quoteNumber,
+              shareToken: initial.shareToken,
               client: form.client,
               event: form.event,
               lineItems: form.lineItems.map((l) => ({
