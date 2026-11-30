@@ -1,30 +1,50 @@
-import { SITE, DEFAULT_SERVICES } from "@/lib/constants";
-import { DEFAULT_PROJECTS } from "@/lib/data";
+import { SITE } from "@/lib/constants";
+import { getProjects, getServices } from "@/lib/data";
 
-export default function sitemap() {
-  const base = SITE.url;
-  const staticRoutes = ["", "/services", "/portfolio", "/about", "/contact", "/get-quote"].map(
-    (path) => ({
-      url: `${base}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: path === "" ? 1 : 0.8,
-    })
-  );
+function origin() {
+  return (SITE.url || "http://localhost:3000").replace(/\/$/, "");
+}
 
-  const services = DEFAULT_SERVICES.map((s) => ({
+export default async function sitemap() {
+  const base = origin();
+  const now = new Date();
+
+  const staticRoutes = [
+    { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/services", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/portfolio", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/get-quote", priority: 0.85, changeFrequency: "monthly" },
+  ].map((route) => ({
+    url: `${base}${route.path}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+
+  let services = [];
+  let projects = [];
+  try {
+    [services, projects] = await Promise.all([getServices(), getProjects()]);
+  } catch {
+    services = [];
+    projects = [];
+  }
+
+  const serviceRoutes = (services || []).map((s) => ({
     url: `${base}/services/${s.slug}`,
-    lastModified: new Date(),
+    lastModified: s.updatedAt ? new Date(s.updatedAt) : now,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  const projects = DEFAULT_PROJECTS.map((p) => ({
+  const projectRoutes = (projects || []).map((p) => ({
     url: `${base}/portfolio/${p.slug}`,
-    lastModified: new Date(),
+    lastModified: p.updatedAt ? new Date(p.updatedAt) : now,
     changeFrequency: "monthly",
-    priority: 0.6,
+    priority: 0.65,
   }));
 
-  return [...staticRoutes, ...services, ...projects];
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
 }

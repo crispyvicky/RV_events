@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/site/Reveal";
 import { getServiceBySlug, getServices } from "@/lib/data";
-import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const services = await getServices();
@@ -26,14 +26,21 @@ export default async function ServiceDetailPage({ params }) {
   const service = await getServiceBySlug(slug);
   if (!service) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.description,
-    provider: { "@type": "Organization", name: "RV EVENTS" },
-    areaServed: ["Hyderabad", "Kakinada"],
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      description: service.description,
+      provider: { "@type": "Organization", name: "RV EVENTS" },
+      areaServed: ["Hyderabad", "Kakinada"],
+    },
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: service.title, path: `/services/${service.slug}` },
+    ]),
+  ];
 
   return (
     <div className="pt-28">

@@ -5,7 +5,11 @@ import Footer from "@/components/site/Footer";
 import Providers from "@/components/Providers";
 import CustomCursor from "@/components/effects/CustomCursor";
 import { SITE } from "@/lib/constants";
-import { organizationJsonLd, localBusinessJsonLd } from "@/lib/seo";
+import {
+  organizationJsonLd,
+  localBusinessJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,31 +24,68 @@ const body = Outfit({
 });
 
 export const metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(SITE.url.replace(/\/$/, "")),
   title: {
     default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "Event management",
+  keywords: [
+    "RV EVENTS",
+    "event management Hyderabad",
+    "event management Kakinada",
+    "wedding planner Hyderabad",
+    "corporate event planner",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+  },
   openGraph: {
     title: SITE.name,
     description: SITE.description,
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/brand/rv-mark.svg", alt: SITE.name }],
+    images: [
+      {
+        url: "/brand/rv-logo-full.jpg",
+        width: 1200,
+        height: 630,
+        alt: SITE.name,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.name,
+    description: SITE.description,
+    images: ["/brand/rv-logo-full.jpg"],
   },
   icons: {
     icon: [{ url: "/brand/rv-favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/brand/rv-favicon.svg", type: "image/svg+xml" }],
   },
+  other: {
+    "geo.region": "IN-TG",
+    "geo.placename": "Hyderabad, Kakinada",
+  },
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = [organizationJsonLd(), localBusinessJsonLd()];
+  const jsonLd = [organizationJsonLd(), localBusinessJsonLd(), websiteJsonLd()];
 
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className={`${display.variable} ${body.variable} antialiased`}>
         <script
           type="application/ld+json"

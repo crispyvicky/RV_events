@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/site/Reveal";
 import { getProjectBySlug, getProjects } from "@/lib/data";
-import { pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -26,8 +26,18 @@ export default async function ProjectDetailPage({ params }) {
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Portfolio", path: "/portfolio" },
+    { name: project.title, path: `/portfolio/${project.slug}` },
+  ]);
+
   return (
     <div className="pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="relative min-h-[70vh] overflow-hidden">
         <Image
           src={project.image}
