@@ -1,8 +1,9 @@
+import { getBlogs } from "@/lib/blogs";
 import { SITE } from "@/lib/constants";
 import { getProjects, getServices } from "@/lib/data";
 
 function origin() {
-  return (SITE.url || "http://localhost:3000").replace(/\/$/, "");
+  return (SITE.url || "https://www.rvevents.co").replace(/\/$/, "");
 }
 
 export default async function sitemap() {
@@ -13,6 +14,7 @@ export default async function sitemap() {
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/services", priority: 0.9, changeFrequency: "weekly" },
     { path: "/portfolio", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/blog", priority: 0.9, changeFrequency: "weekly" },
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
     { path: "/get-quote", priority: 0.85, changeFrequency: "monthly" },
@@ -25,11 +27,17 @@ export default async function sitemap() {
 
   let services = [];
   let projects = [];
+  let blogs = [];
   try {
-    [services, projects] = await Promise.all([getServices(), getProjects()]);
+    [services, projects, blogs] = await Promise.all([
+      getServices(),
+      getProjects(),
+      getBlogs({ publishedOnly: true }),
+    ]);
   } catch {
     services = [];
     projects = [];
+    blogs = [];
   }
 
   const serviceRoutes = (services || []).map((s) => ({
@@ -46,5 +54,16 @@ export default async function sitemap() {
     priority: 0.65,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+  const blogRoutes = (blogs || []).map((b) => ({
+    url: `${base}/blog/${b.slug}`,
+    lastModified: b.updatedAt
+      ? new Date(b.updatedAt)
+      : b.publishedAt
+        ? new Date(b.publishedAt)
+        : now,
+    changeFrequency: "weekly",
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...blogRoutes];
 }

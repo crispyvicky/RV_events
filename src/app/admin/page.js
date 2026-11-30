@@ -31,6 +31,7 @@ export default function AdminDashboardPage() {
     { label: "Accepted", value: stats?.quotes?.accepted ?? "—", href: "/admin/quotations" },
     { label: "Services", value: stats?.services ?? "—", href: "/admin/services" },
     { label: "Portfolio", value: stats?.projects ?? "—", href: "/admin/portfolio" },
+    { label: "Blogs", value: stats?.blogs ?? "—", href: "/admin/blogs" },
   ];
 
   return (

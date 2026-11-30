@@ -10,6 +10,7 @@ import {
   Images,
   Inbox,
   FileText,
+  Newspaper,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -18,6 +19,7 @@ const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/services", label: "Services", icon: Briefcase },
   { href: "/admin/portfolio", label: "Portfolio", icon: Images },
+  { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
   { href: "/admin/quotations", label: "Quotations", icon: FileText },
   { href: "/admin/settings", label: "Settings", icon: Settings },

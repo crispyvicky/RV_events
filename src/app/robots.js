@@ -16,7 +16,7 @@ export default function robots() {
       },
       {
         userAgent: "GPTBot",
-        allow: ["/", "/services", "/portfolio", "/about", "/contact"],
+        allow: ["/", "/services", "/portfolio", "/blog", "/about", "/contact"],
         disallow: ["/admin", "/api", "/get-quote"],
       },
       {

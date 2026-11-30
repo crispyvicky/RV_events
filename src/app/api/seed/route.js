@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { requireAdmin } from "@/lib/auth-helpers";
+import { DEFAULT_BLOGS } from "@/lib/blogs";
 import { DEFAULT_SERVICES, EVENT_TYPES, SITE } from "@/lib/constants";
 import { DEFAULT_PROJECTS } from "@/lib/data";
 import { getDb, hasMongoConfig } from "@/lib/mongodb";
@@ -76,6 +77,45 @@ export async function POST() {
             updatedAt: new Date(),
           },
         }
+      );
+    }
+  }
+
+  const blogCount = await db.collection("blogs").countDocuments();
+  if (blogCount === 0) {
+    await db.collection("blogs").insertMany(
+      DEFAULT_BLOGS.map((b) => ({
+        ...b,
+        publishedAt: new Date(b.publishedAt),
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }))
+    );
+  } else {
+    for (const b of DEFAULT_BLOGS) {
+      await db.collection("blogs").updateOne(
+        { slug: b.slug },
+        {
+          $set: {
+            title: b.title,
+            excerpt: b.excerpt,
+            content: b.content,
+            coverImage: b.coverImage,
+            category: b.category,
+            tags: b.tags,
+            seoTitle: b.seoTitle,
+            seoDescription: b.seoDescription,
+            published: b.published,
+            featured: b.featured,
+            publishedAt: new Date(b.publishedAt),
+            updatedAt: new Date(),
+          },
+          $setOnInsert: {
+            slug: b.slug,
+            createdAt: new Date(),
+          },
+        },
+        { upsert: true }
       );
     }
   }
