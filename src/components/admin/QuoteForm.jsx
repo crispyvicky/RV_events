@@ -319,8 +319,8 @@ export default function QuoteForm({ initial, leadId }) {
       </div>
 
       {/* Line items */}
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 bg-zinc-50 px-5 py-4">
+      <div className="rounded-xl border border-zinc-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-xl border-b border-zinc-100 bg-zinc-50 px-5 py-4">
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-700">Line items</h3>
             <p className="mt-0.5 text-xs text-zinc-500">
