@@ -23,14 +23,12 @@ const styles = StyleSheet.create({
     fontSize: 18,
     letterSpacing: 4,
     color: "#f3f0eb",
-    textTransform: "uppercase",
   },
   brandTag: {
     marginTop: 6,
     fontSize: 9,
     letterSpacing: 2,
     color: GOLD,
-    textTransform: "uppercase",
   },
   brandMeta: {
     marginTop: 10,
@@ -61,7 +59,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
     letterSpacing: 1.5,
     color: GOLD,
-    textTransform: "uppercase",
     marginBottom: 8,
   },
   cardTitle: {
@@ -79,7 +76,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
     letterSpacing: 1.5,
     color: GOLD,
-    textTransform: "uppercase",
     marginBottom: 10,
   },
   table: {
@@ -96,7 +92,6 @@ const styles = StyleSheet.create({
     color: "#f3f0eb",
     fontSize: 8,
     letterSpacing: 1,
-    textTransform: "uppercase",
   },
   tableRow: {
     flexDirection: "row",
@@ -149,7 +144,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
     letterSpacing: 1.2,
     color: GOLD,
-    textTransform: "uppercase",
     marginBottom: 6,
   },
   notesText: {
@@ -175,8 +169,10 @@ export function QuotePdfDocument({ quote, settings }) {
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.brandBar}>
-          <Text style={styles.brandName}>{settings.companyName || "RV EVENTS"}</Text>
-          <Text style={styles.brandTag}>Experiences shaped with intention</Text>
+          <Text style={styles.brandName}>
+            {(settings.companyName || "RV EVENTS").toUpperCase()}
+          </Text>
+          <Text style={styles.brandTag}>EXPERIENCES SHAPED WITH INTENTION</Text>
           <Text style={styles.brandMeta}>
             {settings.address || "Hyderabad & Kakinada"}
             {"\n"}
@@ -187,7 +183,7 @@ export function QuotePdfDocument({ quote, settings }) {
         <View style={styles.body}>
           <View style={styles.cardsRow}>
             <View style={styles.card}>
-              <Text style={styles.cardLabel}>Bill to</Text>
+              <Text style={styles.cardLabel}>BILL TO</Text>
               <Text style={styles.cardTitle}>{quote.client?.name || "—"}</Text>
               {quote.client?.email ? (
                 <Text style={styles.cardLine}>{quote.client.email}</Text>
@@ -201,7 +197,7 @@ export function QuotePdfDocument({ quote, settings }) {
             </View>
             <View style={styles.cardSpacer} />
             <View style={styles.card}>
-              <Text style={styles.cardLabel}>Quotation</Text>
+              <Text style={styles.cardLabel}>QUOTATION</Text>
               <Text style={styles.cardTitle}>{quote.quoteNumber || "—"}</Text>
               <Text style={styles.cardLine}>Status: {quote.status || "draft"}</Text>
               <Text style={styles.cardLine}>
@@ -217,13 +213,13 @@ export function QuotePdfDocument({ quote, settings }) {
             </View>
           </View>
 
-          <Text style={styles.sectionLabel}>Line items</Text>
+          <Text style={styles.sectionLabel}>LINE ITEMS</Text>
           <View style={styles.table}>
             <View style={styles.tableHeader}>
-              <Text style={[styles.th, styles.colDesc]}>Description</Text>
-              <Text style={[styles.th, styles.colQty]}>Qty</Text>
-              <Text style={[styles.th, styles.colRate]}>Rate</Text>
-              <Text style={[styles.th, styles.colAmt]}>Amount</Text>
+              <Text style={[styles.th, styles.colDesc]}>DESCRIPTION</Text>
+              <Text style={[styles.th, styles.colQty]}>QTY</Text>
+              <Text style={[styles.th, styles.colRate]}>RATE</Text>
+              <Text style={[styles.th, styles.colAmt]}>AMOUNT</Text>
             </View>
             {(quote.lineItems || []).map((item, i) => (
               <View key={i} style={styles.tableRow}>
@@ -273,7 +269,7 @@ export function QuotePdfDocument({ quote, settings }) {
 
           {quote.notes ? (
             <View style={styles.notesBox}>
-              <Text style={styles.notesLabel}>Notes</Text>
+              <Text style={styles.notesLabel}>NOTES</Text>
               <Text style={styles.notesText}>{quote.notes}</Text>
             </View>
           ) : null}
