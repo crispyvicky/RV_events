@@ -6,7 +6,7 @@ export const SITE = {
   email: "maha@rvevents.co",
   phone: "+91 90598 14164",
   cities: ["Hyderabad", "Kakinada"],
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rvevents.co",
 };
 
 export const NAV_LINKS = [
