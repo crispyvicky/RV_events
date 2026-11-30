@@ -23,13 +23,5 @@ export default function EditQuotationPage() {
   if (error) return <p className="text-red-600">{error}</p>;
   if (!quote) return <p className="text-zinc-500">Loading…</p>;
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{quote.quoteNumber}</h1>
-        <p className="text-sm text-zinc-500 capitalize">Status: {quote.status}</p>
-      </div>
-      <QuoteForm initial={quote} />
-    </div>
-  );
+  return <QuoteForm initial={quote} />;
 }

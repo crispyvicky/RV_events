@@ -38,6 +38,7 @@ export async function POST(request) {
   const db = await getDb();
   const settings = await db.collection("settings").findOne({ key: "company" });
   const gstPercent = body.gstPercent ?? settings?.gstPercent ?? 18;
+  const discount = Number(body.discount) || 0;
 
   const lineItems = (body.lineItems || []).map((item) => ({
     description: item.description || "",
@@ -47,7 +48,7 @@ export async function POST(request) {
     amount: calcLineAmount(item.qty, item.rate),
   }));
 
-  const totals = calcQuoteTotals(lineItems, gstPercent);
+  const totals = calcQuoteTotals(lineItems, gstPercent, discount);
   const quoteNumber = body.quoteNumber || (await nextQuoteNumber(db));
 
   const doc = {
@@ -101,6 +102,7 @@ export async function PUT(request) {
   const db = await getDb();
   const settings = await db.collection("settings").findOne({ key: "company" });
   const gstPercent = body.gstPercent ?? settings?.gstPercent ?? 18;
+  const discount = Number(body.discount) || 0;
 
   const lineItems = (body.lineItems || []).map((item) => ({
     description: item.description || "",
@@ -109,7 +111,7 @@ export async function PUT(request) {
     rate: Number(item.rate) || 0,
     amount: calcLineAmount(item.qty, item.rate),
   }));
-  const totals = calcQuoteTotals(lineItems, gstPercent);
+  const totals = calcQuoteTotals(lineItems, gstPercent, discount);
 
   const { id, ...rest } = body;
   await db.collection("quotations").updateOne(

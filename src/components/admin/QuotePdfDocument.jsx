@@ -82,6 +82,12 @@ export function QuotePdfDocument({ quote, settings }) {
             <Text>Subtotal</Text>
             <Text>{money(quote.subtotal)}</Text>
           </View>
+          {Number(quote.discount) > 0 ? (
+            <View style={styles.totalLine}>
+              <Text>Discount</Text>
+              <Text>- {money(quote.discount)}</Text>
+            </View>
+          ) : null}
           <View style={styles.totalLine}>
             <Text>GST ({quote.gstPercent || settings.gstPercent || 18}%)</Text>
             <Text>{money(quote.gst)}</Text>

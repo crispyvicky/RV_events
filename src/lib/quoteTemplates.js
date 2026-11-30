@@ -1,4 +1,18 @@
-/** Realistic event-management quotation line items (INR) */
+/** Event-type line-item catalogs for quotation suggestions (INR) */
+
+export const DEFAULT_QUOTE_NOTES = `1. 50% advance to confirm booking.
+2. Balance due 7 days before the event.
+3. GST as applicable on the quoted amount.
+4. Scope changes billed separately after written approval.`;
+
+export function catalogForEventType(type) {
+  return defaultLinesFor(type).map((line) => ({
+    label: line.description,
+    description: line.description,
+    unit: line.unit,
+    rate: line.rate,
+  }));
+}
 
 export function defaultLinesFor(type) {
   switch (type) {
@@ -12,6 +26,8 @@ export function defaultLinesFor(type) {
         { description: "On-site coordination team (lead + assistants)", qty: 2, unit: "day", rate: 55000 },
         { description: "Run-of-show, cue sheets & vendor management", qty: 1, unit: "package", rate: 40000 },
         { description: "Bridal / VIP green-room styling", qty: 1, unit: "package", rate: 35000 },
+        { description: "Mehendi / sangeet décor package", qty: 1, unit: "package", rate: 120000 },
+        { description: "Welcome entrance & photo moments", qty: 1, unit: "package", rate: 65000 },
       ];
     case "Corporate":
       return [
@@ -23,6 +39,7 @@ export function defaultLinesFor(type) {
         { description: "On-site production crew", qty: 1, unit: "day", rate: 75000 },
         { description: "VIP hospitality lounge setup", qty: 1, unit: "package", rate: 55000 },
         { description: "Photography / highlight reel coordination", qty: 1, unit: "package", rate: 40000 },
+        { description: "Branding & wayfinding signage", qty: 1, unit: "package", rate: 45000 },
       ];
     case "Social":
     case "Birthday":
@@ -34,6 +51,7 @@ export function defaultLinesFor(type) {
         { description: "Cake / dessert moment styling", qty: 1, unit: "package", rate: 25000 },
         { description: "Day-of coordination team", qty: 1, unit: "day", rate: 40000 },
         { description: "Guest welcome & gifts desk", qty: 1, unit: "package", rate: 20000 },
+        { description: "Photo booth / instant print setup", qty: 1, unit: "package", rate: 35000 },
       ];
     case "Destination":
       return [
@@ -53,6 +71,7 @@ export function defaultLinesFor(type) {
         { description: "Influencer / press hospitality lane", qty: 1, unit: "package", rate: 45000 },
         { description: "Show calling & brand film cues", qty: 1, unit: "day", rate: 50000 },
         { description: "On-site crew & technical rehearsal", qty: 2, unit: "day", rate: 65000 },
+        { description: "Brand activation booths & sampling", qty: 1, unit: "package", rate: 80000 },
       ];
     case "Conference":
       return [
@@ -62,6 +81,7 @@ export function defaultLinesFor(type) {
         { description: "Speaker green room & tech checks", qty: 1, unit: "day", rate: 35000 },
         { description: "Live streaming / hybrid setup (optional)", qty: 1, unit: "package", rate: 90000 },
         { description: "Floor management & ushers", qty: 2, unit: "day", rate: 30000 },
+        { description: "Sponsor lounge & exhibition build", qty: 1, unit: "package", rate: 95000 },
       ];
     default:
       return [

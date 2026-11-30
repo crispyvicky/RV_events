@@ -264,6 +264,14 @@ export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "
                   <td style="padding:4px 0;color:${theme.muted};font-size:13px;">Subtotal</td>
                   <td style="padding:4px 0 4px 24px;text-align:right;color:${theme.ink};font-size:13px;">${formatINR(quote.subtotal)}</td>
                 </tr>
+                ${
+                  Number(quote.discount) > 0
+                    ? `<tr>
+                  <td style="padding:4px 0;color:${theme.muted};font-size:13px;">Discount</td>
+                  <td style="padding:4px 0 4px 24px;text-align:right;color:#059669;font-size:13px;">- ${formatINR(quote.discount)}</td>
+                </tr>`
+                    : ""
+                }
                 <tr>
                   <td style="padding:4px 0;color:${theme.muted};font-size:13px;">GST (${quote.gstPercent || 18}%)</td>
                   <td style="padding:4px 0 4px 24px;text-align:right;color:${theme.ink};font-size:13px;">${formatINR(quote.gst)}</td>
