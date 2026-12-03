@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="border-t border-[var(--color-line)] bg-[var(--color-ink)]">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-10 lg:px-16">
         <div>
-          <SiteLogo size="lg" />
+          <SiteLogo size="lg" variant="lockup" />
           <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-[var(--color-stone)]">
             {SITE.tagline}. Full-service event management across{" "}
             {SITE.cities.join(" & ")}.

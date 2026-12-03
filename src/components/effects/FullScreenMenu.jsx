@@ -70,7 +70,7 @@ export default function FullScreenMenu({ open, onClose }) {
       style={{ opacity: 0 }}
     >
       <div className="flex items-center justify-between">
-        <SiteLogo size="sm" href={null} />
+        <SiteLogo size="sm" variant="lockup" href={null} />
         <button
           type="button"
           onClick={onClose}

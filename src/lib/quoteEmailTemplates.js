@@ -151,7 +151,7 @@ export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "
   const theme = themeFor(quote.event?.type);
   const company = settings.companyName || SITE.name;
   const baseUrl = (siteUrl || SITE.url || "http://localhost:3000").replace(/\/$/, "");
-  const logoUrl = settings.logoUrl || `${baseUrl}/brand/rv-favicon-warm.jpg`;
+  const logoUrl = settings.logoUrl || `${baseUrl}/brand/rv-logo-lockup.png`;
   const companyEmail = resolveCompanyEmail(settings.email);
   const clientName = quote.client?.name || "there";
   const isReminder = mode === "reminder";

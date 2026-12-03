@@ -50,7 +50,7 @@ export default async function BlogPostPage({ params }) {
       publisher: {
         "@type": "Organization",
         name: SITE.name,
-        logo: { "@type": "ImageObject", url: `${origin}/brand/rv-favicon.svg` },
+        logo: { "@type": "ImageObject", url: `${origin}/brand/rv-logo.png` },
       },
       mainEntityOfPage: `${origin}/blog/${post.slug}`,
       keywords: (post.tags || []).join(", "),

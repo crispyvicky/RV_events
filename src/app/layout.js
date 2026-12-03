@@ -73,8 +73,12 @@ export const metadata = {
     images: ["/brand/rv-logo-full.jpg"],
   },
   icons: {
-    icon: [{ url: "/brand/rv-favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/brand/rv-favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/brand/rv-favicon.png?v=4", type: "image/png", sizes: "64x64" },
+    ],
+    shortcut: "/brand/rv-favicon.png?v=4",
+    apple: [{ url: "/brand/apple-touch-icon.png?v=4", type: "image/png", sizes: "180x180" }],
   },
   other: {
     "geo.region": "IN-TG",

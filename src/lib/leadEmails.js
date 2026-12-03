@@ -9,7 +9,7 @@ function escapeHtml(str) {
 }
 
 function brandShell({ title, accent, bodyHtml, siteUrl }) {
-  const logoUrl = `${(siteUrl || SITE.url || "http://localhost:3000").replace(/\/$/, "")}/brand/rv-favicon-warm.jpg`;
+  const logoUrl = `${(siteUrl || SITE.url || "http://localhost:3000").replace(/\/$/, "")}/brand/rv-logo-lockup.png`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>

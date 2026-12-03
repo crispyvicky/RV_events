@@ -60,7 +60,7 @@ export function organizationJsonLd() {
     email: SITE.email,
     telephone: SITE.phone,
     description: SITE.description,
-    logo: `${origin}/brand/rv-favicon.svg`,
+    logo: `${origin}/brand/rv-logo.png?v=3`,
     sameAs: [],
     areaServed: SITE.cities.map((city) => ({
       "@type": "City",
