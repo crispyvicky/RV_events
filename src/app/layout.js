@@ -76,11 +76,14 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png" },
-      { url: "/brand/rv-favicon.png?v=5", type: "image/png", sizes: "64x64" },
+      { url: "/icon.png?v=6", type: "image/png", sizes: "32x32" },
+      { url: "/brand/rv-favicon.png?v=6", type: "image/png", sizes: "64x64" },
     ],
-    shortcut: "/brand/rv-favicon.png?v=5",
-    apple: [{ url: "/brand/apple-touch-icon.png?v=5", type: "image/png", sizes: "180x180" }],
+    shortcut: "/brand/rv-favicon.png?v=6",
+    apple: [
+      { url: "/apple-icon.png?v=6", type: "image/png", sizes: "180x180" },
+      { url: "/brand/apple-touch-icon.png?v=6", type: "image/png", sizes: "180x180" },
+    ],
   },
   other: {
     "geo.region": "IN-TG",
