@@ -1,5 +1,6 @@
 import { randomBytes } from "crypto";
 import { SITE } from "./constants";
+import { whatsappHref } from "./siteContact";
 
 const LEGACY_EMAIL = "hello@rvevents.com";
 
@@ -34,13 +35,7 @@ export function clientQuotePdfUrl(shareToken) {
 
 /** WhatsApp chat link to RV EVENTS team */
 export function companyWhatsAppUrl(prefill = "") {
-  const digits = String(SITE.phone || "").replace(/\D/g, "");
-  const withCountry =
-    digits.length === 10 ? `91${digits}` : digits.startsWith("91") ? digits : digits;
-  const base =
-    withCountry.length >= 10 ? `https://wa.me/${withCountry}` : "https://wa.me/919059814164";
-  if (!prefill) return base;
-  return `${base}?text=${encodeURIComponent(prefill)}`;
+  return whatsappHref(prefill, SITE.whatsapp || SITE.phone);
 }
 
 /**

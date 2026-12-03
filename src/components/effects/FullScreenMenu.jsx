@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { getGsap } from "@/lib/gsap-client";
 import SiteLogo from "@/components/site/SiteLogo";
+import { DEFAULT_WHATSAPP_PREFILL, whatsappHref } from "@/lib/siteContact";
 
 export default function FullScreenMenu({ open, onClose }) {
   const panelRef = useRef(null);
@@ -98,6 +99,13 @@ export default function FullScreenMenu({ open, onClose }) {
       <div className="menu-item flex flex-wrap gap-8 font-body text-sm text-[var(--color-stone)]">
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
+        <a
+          href={whatsappHref(DEFAULT_WHATSAPP_PREFILL)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
         <span>{SITE.cities.join(" · ")}</span>
       </div>
     </div>

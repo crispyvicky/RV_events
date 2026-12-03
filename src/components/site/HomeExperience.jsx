@@ -122,6 +122,12 @@ export default function HomeExperience({ services, projects, faqs }) {
               <MagneticButton href="/contact" className="btn-ghost min-w-[220px]">
                 Contact studio
               </MagneticButton>
+              <MagneticButton
+                href="https://wa.me/919059814164?text=Hi%20RV%20EVENTS%20%E2%80%94%20I%27d%20like%20to%20enquire%20about%20planning%20an%20event."
+                className="btn-ghost min-w-[220px]"
+              >
+                WhatsApp us
+              </MagneticButton>
             </div>
           </GsapReveal>
         </div>

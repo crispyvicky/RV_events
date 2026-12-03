@@ -2,6 +2,11 @@ import Reveal from "@/components/site/Reveal";
 import LeadForm from "@/components/site/LeadForm";
 import { SITE } from "@/lib/constants";
 import { pageMeta } from "@/lib/seo";
+import {
+  DEFAULT_WHATSAPP_PREFILL,
+  telHref,
+  whatsappHref,
+} from "@/lib/siteContact";
 
 export const metadata = pageMeta({
   title: "Contact",
@@ -24,16 +29,29 @@ export default function ContactPage() {
             </h1>
             <p className="mt-6 font-body text-[var(--color-fog-muted)]">
               Tell us what you&apos;re imagining. We&apos;ll respond with next
-              steps.
+              steps — or message us instantly on WhatsApp.
             </p>
             <div className="mt-10 space-y-4 font-body text-sm text-[var(--color-fog-muted)]">
               <p>
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </p>
               <p>
-                <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
+                <a href={telHref()}>{SITE.phone}</a>
               </p>
               <p>{SITE.cities.join(" · ")}</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={telHref()} className="btn-ghost !px-5 !py-2.5">
+                Call now
+              </a>
+              <a
+                href={whatsappHref(DEFAULT_WHATSAPP_PREFILL)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary !px-5 !py-2.5"
+              >
+                WhatsApp
+              </a>
             </div>
           </Reveal>
           <Reveal delay={0.08}>

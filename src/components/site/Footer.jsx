@@ -4,6 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import SiteLogo from "@/components/site/SiteLogo";
+import {
+  DEFAULT_WHATSAPP_PREFILL,
+  telHref,
+  whatsappHref,
+} from "@/lib/siteContact";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -55,7 +60,17 @@ export default function Footer() {
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </li>
             <li>
-              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
+              <a href={telHref()}>{SITE.phone}</a>
+            </li>
+            <li>
+              <a
+                href={whatsappHref(DEFAULT_WHATSAPP_PREFILL)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-[var(--color-fog)]"
+              >
+                WhatsApp · {SITE.whatsapp}
+              </a>
             </li>
             <li>{SITE.cities.join(" · ")}</li>
           </ul>

@@ -139,6 +139,7 @@ export async function POST() {
         companyName: SITE.name,
         email: SITE.email,
         phone: SITE.phone,
+        whatsapp: SITE.whatsapp || SITE.phone,
         cities: SITE.cities,
         gstPercent: 18,
         quotePrefix: "RVQ",

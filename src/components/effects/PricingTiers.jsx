@@ -49,31 +49,40 @@ const TIERS = {
   ],
 };
 
+function formatInr(value) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
 function RollingPrice({ value }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const { gsap } = getGsap();
-    if (!ref.current || !gsap) return;
-    const obj = { n: 0 };
+    if (!ref.current) return;
+    // Always show the real price first — animate only as enhancement
+    ref.current.textContent = formatInr(value);
+    if (!gsap) return;
+
+    const obj = { n: Math.max(0, value * 0.82) };
     const tween = gsap.to(obj, {
       n: value,
-      duration: 1.1,
+      duration: 0.9,
       ease: "power2.out",
       onUpdate: () => {
-        if (ref.current) {
-          ref.current.textContent = new Intl.NumberFormat("en-IN", {
-            style: "currency",
-            currency: "INR",
-            maximumFractionDigits: 0,
-          }).format(obj.n);
-        }
+        if (ref.current) ref.current.textContent = formatInr(obj.n);
+      },
+      onComplete: () => {
+        if (ref.current) ref.current.textContent = formatInr(value);
       },
     });
     return () => tween.kill();
   }, [value]);
 
-  return <span ref={ref}>₹0</span>;
+  return <span ref={ref}>{formatInr(value)}</span>;
 }
 
 export default function PricingTiers() {
@@ -87,16 +96,17 @@ export default function PricingTiers() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".price-card",
-        { autoAlpha: 0, y: 50 },
+        { autoAlpha: 0.35, y: 28 },
         {
           autoAlpha: 1,
           y: 0,
           stagger: 0.12,
-          duration: 0.9,
+          duration: 0.8,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 75%",
+            start: "top 80%",
+            toggleActions: "play none none none",
           },
         }
       );
@@ -150,8 +160,8 @@ export default function PricingTiers() {
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {tiers.map((tier) => (
             <div
-              key={tier.name}
-              className={`price-card relative border border-[var(--color-line)] p-8 opacity-0 ${
+              key={`${mode}-${tier.name}`}
+              className={`price-card relative border border-[var(--color-line)] p-8 ${
                 tier.popular ? "bg-[var(--color-ink-soft)]" : ""
               }`}
             >

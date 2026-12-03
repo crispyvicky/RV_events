@@ -5,6 +5,8 @@ export const SITE = {
     "RV EVENTS is a full-service event management company crafting weddings, corporate gatherings, and celebrations across Hyderabad and Kakinada.",
   email: "maha@rvevents.co",
   phone: "+91 90598 14164",
+  /** Same line as phone unless overridden in admin settings later */
+  whatsapp: "+91 90598 14164",
   cities: ["Hyderabad", "Kakinada"],
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.rvevents.co",
 };

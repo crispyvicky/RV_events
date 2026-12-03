@@ -3,6 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
+import WhatsAppFab from "@/components/site/WhatsAppFab";
+import GoogleAnalytics from "@/components/site/GoogleAnalytics";
 import Providers from "@/components/Providers";
 import CustomCursor from "@/components/effects/CustomCursor";
 import { SITE } from "@/lib/constants";
@@ -101,6 +103,8 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <WhatsAppFab />
+          <GoogleAnalytics />
           <Analytics />
         </Providers>
       </body>

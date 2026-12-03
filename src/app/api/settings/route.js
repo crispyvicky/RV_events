@@ -7,6 +7,7 @@ const defaults = {
   companyName: SITE.name,
   email: SITE.email,
   phone: SITE.phone,
+  whatsapp: SITE.whatsapp || SITE.phone,
   cities: SITE.cities,
   gstPercent: 18,
   quotePrefix: "RVQ",
@@ -20,7 +21,13 @@ export async function GET() {
 
   const db = await getDb();
   const settings = await db.collection("settings").findOne({ key: "company" });
-  return Response.json({ settings: settings || defaults });
+  return Response.json({
+    settings: {
+      ...defaults,
+      ...(settings || {}),
+      whatsapp: settings?.whatsapp || defaults.whatsapp,
+    },
+  });
 }
 
 export async function PUT(request) {
@@ -34,6 +41,7 @@ export async function PUT(request) {
     companyName: body.companyName || SITE.name,
     email: body.email || SITE.email,
     phone: body.phone || SITE.phone,
+    whatsapp: body.whatsapp || body.phone || SITE.whatsapp || SITE.phone,
     cities: body.cities || SITE.cities,
     gstPercent: Number(body.gstPercent) || 18,
     quotePrefix: body.quotePrefix || "RVQ",

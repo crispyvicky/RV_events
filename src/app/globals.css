@@ -3,18 +3,22 @@
 @theme inline {
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
-  --color-ink: #0c0c0c;
-  --color-ink-soft: #1a1a1a;
+  /* Client brand metals — blended lightly so hierarchy stays warm/editorial */
+  --color-ink: #0b0d0f;
+  --color-ink-soft: #1f2327;
   --color-fog: #f3f0eb;
   --color-fog-muted: #c8c2b8;
   --color-stone: #8a847a;
   --color-accent: #b08d57;
   --color-accent-soft: #d4bc8e;
-  --color-line: rgba(243, 240, 235, 0.14);
+  --color-silver: #d9d9d9;
+  --color-gunmetal: #4a5568;
+  --color-charcoal: #2e3137;
+  --color-line: rgba(217, 217, 217, 0.14);
 }
 
 :root {
-  --bg: #0c0c0c;
+  --bg: #0b0d0f;
   --fg: #f3f0eb;
 }
 

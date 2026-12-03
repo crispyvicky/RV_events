@@ -33,6 +33,14 @@ export default function MagneticButton({
   };
 
   if (href) {
+    const external = /^https?:\/\//i.test(href);
+    if (external) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" {...shared}>
+          {children}
+        </a>
+      );
+    }
     return (
       <Link href={href} {...shared}>
         {children}
