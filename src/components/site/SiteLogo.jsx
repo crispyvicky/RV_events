@@ -16,7 +16,6 @@ function Mark({ size }) {
         width={size}
         height={size}
         className="h-full w-full object-cover"
-        style={{ transform: "scale(1.08)" }}
         priority
         unoptimized
       />
