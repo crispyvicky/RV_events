@@ -26,8 +26,6 @@ const PIPELINE_COLORS = {
 
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState(null);
-  const [seedMsg, setSeedMsg] = useState("");
-  const [seeding, setSeeding] = useState(false);
 
   async function load() {
     const res = await fetch("/api/dashboard");
@@ -37,16 +35,6 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     load();
   }, []);
-
-  async function seed() {
-    setSeeding(true);
-    setSeedMsg("Seeding…");
-    const res = await fetch("/api/seed", { method: "POST" });
-    const data = await res.json();
-    setSeedMsg(data.message || data.error || "Done");
-    setSeeding(false);
-    load();
-  }
 
   const cards = [
     {
@@ -128,31 +116,14 @@ export default function AdminDashboardPage() {
             Soft overview of leads, quotations, and content — built for quick moves.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/admin/quotations/new"
-            className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-stone-900/15 transition hover:-translate-y-0.5 hover:bg-stone-800"
-          >
-            <Plus size={15} />
-            New quotation
-          </Link>
-          <button
-            type="button"
-            onClick={seed}
-            disabled={seeding}
-            className="inline-flex items-center gap-2 rounded-2xl border border-stone-200 bg-white/80 px-4 py-2.5 text-sm font-medium text-stone-700 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-stone-300 disabled:opacity-60"
-          >
-            <Sparkles size={15} className="text-amber-500" />
-            {seeding ? "Seeding…" : "Seed defaults"}
-          </button>
-        </div>
+        <Link
+          href="/admin/quotations/new"
+          className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-stone-900/15 transition hover:-translate-y-0.5 hover:bg-stone-800"
+        >
+          <Plus size={15} />
+          New quotation
+        </Link>
       </div>
-
-      {seedMsg && (
-        <p className="rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
-          {seedMsg}
-        </p>
-      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card, i) => {
