@@ -64,10 +64,10 @@ export default function AdminShell({ children, user }) {
         <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 p-4 md:block">
           <div className="flex h-full flex-col overflow-hidden rounded-[28px] border border-white/70 bg-white/70 p-5 shadow-[0_20px_60px_-30px_rgba(28,25,23,0.35)] backdrop-blur-xl">
             <Link href="/admin" className="group flex items-center gap-3">
-              <span className="relative h-11 w-11 overflow-hidden rounded-full border border-stone-300 bg-[#0B0D0F] shadow-lg shadow-stone-900/10 transition group-hover:scale-105">
+              <span className="relative h-11 w-11 overflow-hidden rounded-full border border-stone-300 bg-[#0A1628] shadow-lg shadow-stone-900/10 transition group-hover:scale-105">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/brand/rv-monogram-metal.png?v=4"
+                  src="/brand/rv-monogram-metal.png?v=5"
                   alt=""
                   className="h-full w-full object-cover"
                 />

@@ -7,7 +7,7 @@ const MONOGRAM = "/brand/rv-monogram-metal.png";
 function Mark({ size }) {
   return (
     <span
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[color-mix(in_oklab,#D9D9D9_45%,transparent)] bg-[#0B0D0F] shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[color-mix(in_oklab,#D9D9D9_45%,transparent)] bg-[#0A1628] shadow-[0_8px_24px_rgba(10,22,40,0.45)]"
       style={{ width: size, height: size }}
     >
       <Image

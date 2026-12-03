@@ -43,9 +43,9 @@ function LoginForm() {
         className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white/80 p-8 shadow-[0_30px_80px_-40px_rgba(28,25,23,0.45)] backdrop-blur-xl"
       >
         <div className="mb-6 flex items-center gap-3">
-          <span className="relative h-11 w-11 overflow-hidden rounded-full border border-stone-300 bg-[#0B0D0F]">
+          <span className="relative h-11 w-11 overflow-hidden rounded-full border border-stone-300 bg-[#0A1628]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/rv-monogram-metal.png?v=4" alt="" className="h-full w-full object-contain" />
+            <img src="/brand/rv-monogram-metal.png?v=5" alt="" className="h-full w-full object-cover" />
           </span>
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-stone-400">RV EVENTS</p>
