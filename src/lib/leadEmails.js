@@ -36,7 +36,7 @@ function brandShell({ title, accent, bodyHtml, siteUrl }) {
         </tr>
         <tr>
           <td style="background:#0c0c0c;padding:18px 32px;text-align:center;color:#8a847a;font-size:11px;letter-spacing:0.06em;">
-            © ${new Date().getFullYear()} ${escapeHtml(SITE.name)} · Experiences shaped with intention
+            © ${new Date().getFullYear()} ${escapeHtml(SITE.name)} · Crafting Unforgettable Moments
           </td>
         </tr>
       </table>

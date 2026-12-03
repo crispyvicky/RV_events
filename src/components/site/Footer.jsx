@@ -19,9 +19,11 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-10 lg:px-16">
         <div>
           <SiteLogo size="lg" />
-          <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-[var(--color-stone)]">
-            {SITE.tagline}. Full-service event management across{" "}
-            {SITE.cities.join(" & ")}.
+          <p className="mt-4 font-display text-lg italic tracking-[0.04em] text-[var(--color-accent-soft)]">
+            {SITE.tagline}
+          </p>
+          <p className="mt-3 max-w-md font-body text-sm leading-relaxed text-[var(--color-stone)]">
+            Full-service event management across {SITE.cities.join(" & ")}.
           </p>
         </div>
 

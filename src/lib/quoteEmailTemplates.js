@@ -334,7 +334,7 @@ export function buildPremiumQuoteEmail({ quote, settings = {}, siteUrl, mode = "
 
           <tr>
             <td style="background:#0c0c0c;padding:20px 36px;text-align:center;color:#8a847a;font-size:11px;letter-spacing:0.08em;">
-              © ${new Date().getFullYear()} ${escapeHtml(company)} · Experiences shaped with intention
+              © ${new Date().getFullYear()} ${escapeHtml(company)} · Crafting Unforgettable Moments
             </td>
           </tr>
         </table>

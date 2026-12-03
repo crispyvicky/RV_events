@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { PLACEHOLDERS } from "@/lib/constants";
+import { PLACEHOLDERS, SITE } from "@/lib/constants";
 import { getGsap } from "@/lib/gsap-client";
 import MagneticButton from "@/components/effects/MagneticButton";
 import ParallaxMedia from "./ParallaxMedia";
@@ -85,7 +85,10 @@ export default function Hero() {
             We start with what would light you up.
           </span>
         </h1>
-        <p className="hero-line mt-8 max-w-xl font-body text-sm leading-relaxed text-[var(--color-fog-muted)] md:text-base">
+        <p className="hero-line mt-5 font-display text-lg italic tracking-[0.04em] text-[var(--color-accent-soft)] md:text-xl">
+          {SITE.tagline}
+        </p>
+        <p className="hero-line mt-6 max-w-xl font-body text-sm leading-relaxed text-[var(--color-fog-muted)] md:text-base">
           Full-service event management across Hyderabad and Kakinada —
           weddings, corporate gatherings, and celebrations shaped with
           intention.

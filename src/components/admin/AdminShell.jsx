@@ -76,7 +76,10 @@ export default function AdminShell({ children, user }) {
                 <span className="block text-sm font-semibold tracking-[0.18em] text-stone-900">
                   RV EVENTS
                 </span>
-                <span className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-500">
+                <span className="mt-0.5 block text-[11px] italic text-stone-500">
+                  Crafting Unforgettable Moments
+                </span>
+                <span className="mt-0.5 flex items-center gap-1 text-[10px] text-stone-400">
                   <Sparkles size={11} className="text-amber-500" />
                   Studio admin
                 </span>
@@ -156,6 +159,9 @@ export default function AdminShell({ children, user }) {
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400">
                     Control room
+                  </p>
+                  <p className="hidden text-[11px] italic text-stone-500 sm:block">
+                    Crafting Unforgettable Moments
                   </p>
                   <p className="text-sm font-semibold text-stone-900 md:hidden">RV EVENTS</p>
                 </div>

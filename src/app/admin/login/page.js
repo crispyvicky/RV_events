@@ -49,7 +49,10 @@ function LoginForm() {
           </span>
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-stone-400">RV EVENTS</p>
-            <p className="flex items-center gap-1 text-xs text-stone-500">
+            <p className="mt-0.5 text-[11px] italic text-stone-500">
+              Crafting Unforgettable Moments
+            </p>
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-stone-500">
               <Sparkles size={11} className="text-amber-500" />
               Studio access
             </p>

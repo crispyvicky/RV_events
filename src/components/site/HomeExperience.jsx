@@ -13,7 +13,7 @@ import StatsCounter from "@/components/effects/StatsCounter";
 import GsapReveal from "./GsapReveal";
 import Hero from "./Hero";
 import ParallaxMedia from "./ParallaxMedia";
-import { PLACEHOLDERS } from "@/lib/constants";
+import { PLACEHOLDERS, SITE } from "@/lib/constants";
 
 export default function HomeExperience({ services, projects, faqs }) {
   const tiltItems = (services || []).slice(0, 3);
@@ -115,6 +115,9 @@ export default function HomeExperience({ services, projects, faqs }) {
               className="font-display text-4xl md:text-6xl lg:text-7xl"
               mode="words"
             />
+            <p className="mt-5 font-display text-lg italic tracking-[0.04em] text-[var(--color-accent-soft)] md:text-xl">
+              {SITE.tagline}
+            </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <MagneticButton href="/get-quote" className="btn-primary min-w-[220px]">
                 Get a quotation

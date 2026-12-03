@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { getGsap } from "@/lib/gsap-client";
 
 export default function KineticText({
-  text = "Experiences shaped with intention",
+  text = "Crafting Unforgettable Moments",
   className = "font-display text-4xl md:text-6xl lg:text-7xl",
   mode = "words",
 }) {

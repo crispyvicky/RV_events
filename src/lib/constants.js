@@ -1,8 +1,8 @@
 export const SITE = {
   name: "RV EVENTS",
-  tagline: "Experiences shaped with intention",
+  tagline: "Crafting Unforgettable Moments",
   description:
-    "RV EVENTS is a full-service event management company crafting weddings, corporate gatherings, and celebrations across Hyderabad and Kakinada.",
+    "RV EVENTS — Crafting Unforgettable Moments. Full-service event management for weddings, corporate gatherings, and celebrations across Hyderabad and Kakinada.",
   email: "maha@rvevents.co",
   phone: "+91 90598 14164",
   /** Same line as phone unless overridden in admin settings later */
